@@ -1,0 +1,30 @@
+{
+ "id": "/school-budget/",
+ "name": "งบประมาณโรงเรียนกระดุมทองวิทยา",
+ "short_name": "งบกระดุมทอง",
+ "description": "คุมงบประมาณโครงการของโรงเรียน",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff3ea",
+ "theme_color": "#ee5a0a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

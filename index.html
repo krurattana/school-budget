@@ -2,6 +2,10 @@
 <html lang="th"><head><meta charset="utf-8">
 <title>งบประมาณโรงเรียนกระดุมทองวิทยา</title>
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ee5a0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="งบกระดุมทอง">
+<script>// เปิดจาก LINE: ส่งต่อไปเบราว์เซอร์หลัก เพราะ Google ไม่ให้ล็อกอินในเบราว์เซอร์ของ LINE
+if(/\bLine\//.test(navigator.userAgent)&&!location.search.includes('openExternalBrowser')){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');location.replace(u)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +63,7 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 <div id="sim" role="status" hidden><b>ข้อมูลจำลอง</b><span>สิ่งที่แก้จะไม่ถูกบันทึก</span><button id="simX">กลับข้อมูลจริง</button></div>
 <nav aria-label="เมนูหลัก"><div class="in"><a href="#top">ภาพรวม</a><a href="#sl">ลิงก์</a><a href="#sp">โครงการ</a><a href="#led">รายการเบิกจ่าย</a><a href="#su" class="adm">ผู้ใช้</a><button id="edm" class="adm edt go">เสร็จสิ้น</button><button id="cfg">ตั้งค่า</button><button id="out">ออก</button></div></nav>
 <header><div class="in" id="top"><div class="card"><div><img id="logo" src="logo.png" width="112" height="112" alt="ตราโรงเรียนกระดุมทองวิทยา"><h1 id="ttl">งบประมาณโรงเรียนกระดุมทองวิทยา</h1><p class="note" id="sub">ปีงบประมาณ 2570</p><p id="dev">พัฒนาโดย คุณครูรัตนา สีฟ้า</p><p class="note" id="who" role="status" style="font-size:15px"></p><div class="acts h"><button class="go rec" id="addTop">บันทึกรายจ่าย</button><button class="edt adm" id="edT">แก้ไขชื่อเว็บ</button></div></div><div id="sum"></div></div></div></header>
-<section class="band" id="gate"><div class="in"><h2>เข้าใช้งาน</h2><p style="margin:6px 0 18px;color:var(--soft)">ใช้บัญชี Google ที่ผู้ดูแลงบเพิ่มสิทธิ์ให้แล้ว</p><button class="go" id="gb">เข้าสู่ระบบด้วย Google</button> <button id="simA">ลองข้อมูลจำลอง</button><p class="msg bad" id="gm" role="status" style="margin-top:12px"></p></div></section><main><section class="band" id="sl"><div class="in"><div class="bar"><h2>ลิงก์ที่เกี่ยวข้อง</h2><button class="adm" id="addL">เพิ่มลิงก์</button></div><div id="lks"></div></div></section>
+<section class="band" id="gate"><div class="in"><h2>เข้าใช้งาน</h2><p style="margin:6px 0 18px;color:var(--soft)">ใช้บัญชี Google ที่ผู้ดูแลงบเพิ่มสิทธิ์ให้แล้ว</p><button class="go" id="gb">เข้าสู่ระบบด้วย Google</button> <button id="simA">ลองข้อมูลจำลอง</button> <button id="insA">ติดตั้งแอป</button><p class="msg bad" id="gm" role="status" style="margin-top:12px"></p></div></section><main><section class="band" id="sl"><div class="in"><div class="bar"><h2>ลิงก์ที่เกี่ยวข้อง</h2><button class="adm" id="addL">เพิ่มลิงก์</button></div><div id="lks"></div></div></section>
 <section class="band" id="sp"><div class="in">
 <div class="bar"><div><h2>งบรายโครงการ</h2><div class="key"><span><i class="i1"></i>จ่ายแล้ว</span><span><i class="i2"></i>อนุมัติแล้ว รอจ่าย</span><span><i style="background:#fbdcc6;border:1px solid var(--line)"></i>คงเหลือ</span></div></div><div class="acts"><button id="csvP" hidden>ส่งออก CSV</button><button class="adm" id="addP">เพิ่มโครงการ</button></div></div>
 <div id="pf"><input id="pq" type="search" placeholder="ค้นหาโครงการ ผู้รับผิดชอบ หรือประเภทงบ" aria-label="ค้นหาโครงการ"><select id="grp" aria-label="จัดกลุ่มตาม"><option value="s">จัดกลุ่มตามยุทธศาสตร์</option><option value="k">จัดกลุ่มตามประเภทงบ</option><option value="o">จัดกลุ่มตามผู้รับผิดชอบ</option></select></div>
@@ -101,8 +105,10 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 <button class="adm" id="cU"><b>ผู้ใช้และสิทธิ์</b><span>เพิ่มครู และกำหนดว่าใครทำอะไรได้</span></button>
 <button class="adm" id="bak"><b>สำรองข้อมูล</b><span>ดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ JSON</span></button>
 <label class="fb adm" id="impL" hidden><b>นำเข้าข้อมูล</b><span>จากไฟล์สำรอง JSON</span><input id="imp" type="file" accept=".json"></label>
+<button id="insB"><b>ติดตั้งเป็นแอป</b><span>เปิดจากหน้าจอมือถือหรือคอมพิวเตอร์ได้เลย</span></button>
 <button id="simB"><b>ข้อมูลจำลอง</b><span>ทดลองหรือสาธิต โดยไม่กระทบข้อมูลจริง</span></button>
 </div><div class="acts" style="margin-top:18px"><button type="button" data-x>ปิด</button></div></dialog>
+<dialog id="dN" aria-labelledby="tN"><h2 id="tN">ติดตั้งเป็นแอป</h2><div id="nT" style="margin-top:12px"></div><div class="acts" style="margin-top:18px"><button type="button" data-x>ปิด</button></div></dialog>
 <dialog id="dW" aria-labelledby="tW"><h2 id="tW">รายชื่อผู้เบิก</h2><form id="fW"><label class="full">ใส่บรรทัดละ 1 ชื่อ เรียงตามที่ต้องการให้แสดง<textarea id="wL" rows="14"></textarea></label><p class="full msg" id="mW" role="status"></p><div class="full acts"><button class="go">บันทึก</button><button type="button" data-x>ยกเลิก</button></div></form></dialog>
 <dialog id="dS" aria-labelledby="tS"><h2 id="tS">แก้ไขชื่อเว็บ</h2><form id="fS"><label class="full">ชื่อเว็บ<input id="sT" required maxlength="150"></label><label class="full">ข้อความใต้ชื่อ<input id="sS" maxlength="200"></label><p class="full msg bad" id="mS" role="status"></p><div class="full acts"><button class="go">บันทึก</button><button type="button" data-x>ยกเลิก</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tm"></span><button id="undo">เลิกทำ</button></div>
@@ -239,6 +245,12 @@ Object.assign(S,{projects:PJ,entries:EN,items:S.items.length?S.items:[{id:'l1',t
 users=[['admin@example.com','ผู้ดูแลจำลอง',3],['teacher1@example.com',T[0],1],['deputy@example.com','ผู้อนุมัติจำลอง',2],['viewer@example.com',T[1],0]].map(([id,name,role])=>({id,name,role}));me={level:3,name:users[0].name,email:users[0].id};
 db={doc:p=>{const[c,i]=p.split('/');return{set:async v=>got1(c,[...S[c].filter(x=>x.id!==i),{...v,id:i}]),delete:async()=>got1(c,S[c].filter(x=>x.id!==i))}},user:async(i,v)=>{const u=users.findIndex(x=>x.id===i);if(!v)users.splice(u,1);else if(u<0)users.push({...v,id:i});else users[u]={...v,id:i};drawUsers()}};
 $('fp').value='';$('fs').value='';$('q').value='';$('sim').hidden=false;$('gm').textContent='';got.projects=1;got1('entries',S.entries);$('impL').hidden=true;$('fp').value='';rows();scrollTo(0,0)}
+// ติดตั้งเป็นแอป (PWA)
+let ins=null;const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,noIns=()=>{$('insA').hidden=$('insB').hidden=true};if(APP)noIns();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e});addEventListener('appinstalled',()=>{ins=null;noIns();say('ติดตั้งแอปแล้ว')});
+const install=async()=>{if(ins){const p=ins;ins=null;p.prompt();return}const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,L=ios?['เปิดหน้านี้ใน Safari','แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น)','เลือก “เพิ่มไปยังหน้าจอโฮม”','แตะ “เพิ่ม”']:/Android/.test(ua)?['เปิดหน้านี้ใน Chrome','แตะเมนูจุดสามจุดมุมขวาบน','เลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”','แตะ “ติดตั้ง”']:['เปิดหน้านี้ใน Chrome หรือ Edge','กดไอคอนติดตั้งทางขวาของช่องที่อยู่เว็บ หรือเปิดเมนูของเบราว์เซอร์แล้วเลือกติดตั้ง','ถ้าไม่มีให้เลือก อาจติดตั้งไว้แล้ว'];$('nT').innerHTML='<ol style="margin:0;padding-left:22px">'+L.map(x=>`<li style="padding:5px 0">${x}</li>`).join('')+'</ol>';$('dN').showModal()};
+$('insA').onclick=$('insB').onclick=install;
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('simA').onclick=$('simB').onclick=startSim;$('simX').onclick=()=>location.reload();
 if(!window.firebase)$('gm').textContent='โหลดระบบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่';
 else{firebase.initializeApp(FB_CONFIG);fs=firebase.firestore();

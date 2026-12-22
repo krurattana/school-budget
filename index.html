@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>งบประมาณโรงเรียนกระดุมทองวิทยา</title>
+<link rel="icon" type="image/png" href="logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +23,7 @@ nav a{flex:none;padding:9px 14px;border-radius:11px;text-decoration:none;font-we
 header{padding:8px max(4vw,14px) 12px}header .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px clamp(20px,4vw,56px);align-items:center;padding:clamp(20px,3.4vw,44px)}header .card>div:first-child{align-self:start}.acts.h{margin-top:22px}.note{color:var(--soft);margin-top:6px}
 #sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}#sum div:first-child{grid-column:1/-1}#sum b{display:block;font-size:clamp(18px,2vw,25px);line-height:1.2;font-variant-numeric:tabular-nums}#sum div:first-child b{color:#b53f00;font-size:clamp(40px,6vw,70px)}#sum span{color:var(--soft);font-size:15px}
 #sum .all{grid-column:1/-1}
+#logo{display:block;width:clamp(84px,9vw,112px);height:auto;margin-bottom:14px}footer{text-align:center;padding:18px max(4vw,14px) 32px;font-weight:500;color:var(--ink)}
 .lk p{color:var(--soft);font-size:15px}
 .off{opacity:.6}.tag{font-size:14px;color:#a63c00;font-weight:600}.ed{margin-top:10px}.ed button{padding:4px 11px}body:not(.edit) .edt{display:none!important}
 #lks h3.g{font-size:17px;margin:18px 0 10px;color:var(--soft);font-weight:600}.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
@@ -50,7 +52,7 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav aria-label="เมนูหลัก"><div class="in"><a href="#top">ภาพรวม</a><a href="#sl">ลิงก์</a><a href="#sp">โครงการ</a><a href="#led">รายการเบิกจ่าย</a><a href="#su" class="adm">ผู้ใช้</a><button id="edm" class="adm">แก้ไขหน้าเว็บ</button><button id="out">ออก</button></div></nav>
-<header><div class="in" id="top"><div class="card"><div><h1 id="ttl">งบประมาณโรงเรียนกระดุมทองวิทยา</h1><p class="note" id="sub">ปีงบประมาณ 2570</p><p class="note" id="who" role="status" style="font-size:15px"></p><div class="acts h"><button class="go rec" id="addTop">บันทึกรายจ่าย</button><button class="edt adm" id="edT">แก้ไขชื่อเว็บ</button></div></div><div id="sum"></div></div></div></header>
+<header><div class="in" id="top"><div class="card"><div><img id="logo" src="logo.png" width="112" height="112" alt="ตราโรงเรียนกระดุมทองวิทยา"><h1 id="ttl">งบประมาณโรงเรียนกระดุมทองวิทยา</h1><p class="note" id="sub">ปีงบประมาณ 2570</p><p class="note" id="who" role="status" style="font-size:15px"></p><div class="acts h"><button class="go rec" id="addTop">บันทึกรายจ่าย</button><button class="edt adm" id="edT">แก้ไขชื่อเว็บ</button></div></div><div id="sum"></div></div></div></header>
 <section class="band" id="gate"><div class="in"><h2>เข้าใช้งาน</h2><p style="margin:6px 0 18px;color:var(--soft)">ใช้บัญชี Google ที่ผู้ดูแลงบเพิ่มสิทธิ์ให้แล้ว</p><button class="go" id="gb">เข้าสู่ระบบด้วย Google</button><p class="msg bad" id="gm" role="status" style="margin-top:12px"></p></div></section><main><section class="band" id="sl"><div class="in"><div class="bar"><h2>ลิงก์ที่เกี่ยวข้อง</h2><button class="adm" id="addL">เพิ่มลิงก์</button></div><div id="lks"></div></div></section>
 <section class="band" id="sp"><div class="in">
 <div class="bar"><div><h2>งบรายโครงการ</h2><div class="key"><span><i class="i1"></i>จ่ายแล้ว</span><span><i class="i2"></i>อนุมัติแล้ว รอจ่าย</span><span><i style="background:#fbdcc6;border:1px solid var(--line)"></i>คงเหลือ</span></div></div><div class="acts"><button id="csvP" hidden>ส่งออก CSV</button><button class="adm" id="addP">เพิ่มโครงการ</button></div></div>
@@ -66,6 +68,7 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 <div id="ul" style="margin-top:14px"></div><form id="fU" class="u"><input id="uE" type="email" required placeholder="อีเมล Google" aria-label="อีเมล Google"><input id="uN" required maxlength="100" placeholder="ชื่อ" aria-label="ชื่อผู้ใช้"><select id="uR" aria-label="บทบาท"></select><button class="go">เพิ่มผู้ใช้</button></form>
 <div class="acts" style="margin-top:28px"><button id="bak">สำรองข้อมูล (JSON)</button><label class="fb" id="impL" hidden>นำเข้าข้อมูล (JSON)<input id="imp" type="file" accept=".json"></label></div></div></section>
 <section class="band"><div class="in bar"><p style="max-width:70ch;color:var(--soft)">งบโครงการมาจากแผ่น “โครงการปี 70” ในไฟล์โครงการตามยุทธศาสตร์ ยอดคงเหลือหักเฉพาะรายการที่อนุมัติแล้วและจ่ายแล้ว รายการที่รออนุมัติยังไม่ถูกหัก</p></div></section></main>
+<footer>พัฒนาโดย คุณครูรัตนา สีฟ้า</footer>
 <dialog id="dE" aria-labelledby="tE"><h2 id="tE"></h2><form id="fE">
 <label class="full">โครงการ<select id="eP" required></select></label>
 <label class="full">รายการ<input id="eT" required maxlength="200"></label>

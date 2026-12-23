@@ -91,7 +91,7 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 <p class="full msg" id="mE" role="status"></p>
 <div class="full acts"><button class="go">บันทึก</button><button type="button" data-x>ยกเลิก</button></div></form></dialog>
 <dialog id="dP" aria-labelledby="tP"><h2 id="tP"></h2><form id="fP">
-<label>โครงการที่<input id="pC" required maxlength="12" pattern="[1-9]([.][0-9]+)+" title="เช่น 1.2.4"></label><label>ประเภทงบประมาณ<input id="pK" list="lk" maxlength="100"></label><datalist id="lk"></datalist><datalist id="lo"></datalist>
+<label>โครงการที่<input id="pC" required maxlength="12" pattern="[1-9]([.][0-9]+)+" title="เช่น 1.2.4"></label><label>ประเภทงบประมาณ<select id="pK"></select></label><label class="full" id="pKw" hidden>ชื่อประเภทใหม่<input id="pKn" maxlength="100"></label><datalist id="lo"></datalist>
 <label class="full">ชื่อโครงการ<input id="pN" required maxlength="200"></label>
 <label>งบที่ได้รับ (บาท)<input id="pB" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
 <label>ผู้รับผิดชอบ<input id="pO" list="lo" maxlength="100"></label>
@@ -159,11 +159,15 @@ function fillW(v){const L=names();$('eW').innerHTML='<option value="">เลื�
 const room=(pid,not)=>{const p=P(pid),t=tot(new Set([pid]),not);return p?r2(p.b-t[1]-t[2]):0};
 function check(){const a=+$('eA').value||0,s=+$('eS').value,l=room($('eP').value,ed),over=a>l,no=over&&(s===1||s===2),m=$('mE');m.className='full msg'+(over?' bad':'');m.textContent=over?`เกินงบคงเหลือ ${f(a-l)} บาท${no?' จึงบันทึกเป็นอนุมัติหรือจ่ายแล้วไม่ได้':''}`:`โครงการนี้ใช้ได้อีก ${f(l)} บาท${!a?' (รายการนี้ 0 บาท ไม่หักงบ)':''}${a?(s===3?'':` ${s?'หลังรายการนี้':'ถ้าอนุมัติจะ'}เหลือ ${f(l-a)} บาท`):''}`;return!no}
 function openE(x,pid){if(!S.projects.length){say('เพิ่มโครงการก่อน แล้วจึงบันทึกรายจ่าย');return}ed=x?.id??null;$('tE').textContent=x?'แก้ไขรายจ่าย':'บันทึกรายจ่าย';$('eP').innerHTML=pOpts();$('eP').value=x?.p??pid??($('fp').value||$('eP').value);$('eT').value=x?.t??'';$('eA').value=x?.a??'';$('eD').value=x?.d??now();$('eC').innerHTML=CO.map(i=>`<option value="${i}">${CAT[i]}</option>`).join('');$('eC').value=x?.c??2;$('eS').innerHTML=opt(ST,x?.s??0);fillW(x?.w??'');$('eR').value=x?.r??'';$('eF').value=x?.dk??'';check();$('dE').showModal()}
-function openP(p){ed=p?.id??null;$('tP').textContent=p?'แก้ไขโครงการ':'เพิ่มโครงการ';$('pC').value=p?.code??'';$('pN').value=p?.name??'';$('pB').value=p?.b??'';$('pO').value=p?.o??'';$('pK').value=p?.k??'';for(const[i,k]of[['lk','k'],['lo','o']])$(i).innerHTML=[...new Set(S.projects.map(p=>p[k]))].filter(Boolean).map(v=>`<option value="${esc(v)}">`).join('');$('mP').textContent='';$('delP').hidden=!p;$('dP').showModal()}
+// ประเภทงบ: รวมประเภทที่ใช้อยู่กับประเภทที่ตั้งไว้ และพิมพ์ใหม่เองได้
+const KIND=['งบสะสม'],kNew=()=>{const n=$('pK').value==='+';$('pKw').hidden=!n;$('pKn').required=n;if(!n)$('pKn').value='';return n};
+function fillK(v){const L=[...new Set([...S.projects.map(p=>p.k),...KIND,v])].filter(Boolean).sort((a,b)=>a.localeCompare(b,'th'));$('pK').innerHTML='<option value="">เลือกประเภท</option>'+L.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')+'<option value="+">+ พิมพ์ประเภทใหม่</option>';$('pK').value=v;kNew()}
+$('pK').onchange=()=>{if(kNew())$('pKn').focus()};
+function openP(p){ed=p?.id??null;$('tP').textContent=p?'แก้ไขโครงการ':'เพิ่มโครงการ';$('pC').value=p?.code??'';$('pN').value=p?.name??'';$('pB').value=p?.b??'';$('pO').value=p?.o??'';fillK(p?.k??'');for(const[i,k]of[['lo','o']])$(i).innerHTML=[...new Set(S.projects.map(p=>p[k]))].filter(Boolean).map(v=>`<option value="${esc(v)}">`).join('');$('mP').textContent='';$('delP').hidden=!p;$('dP').showModal()}
 $('fE').oninput=check;
 $('fE').onsubmit=async v=>{v.preventDefault();if(!$('eT').value.trim()||!check())return;const o={p:$('eP').value,d:$('eD').value,t:$('eT').value.trim(),a:r2(+$('eA').value),c:+$('eC').value,s:+$('eS').value,w:$('eW').value.trim(),r:$('eR').value.trim(),dk:$('eF').value.trim(),at:S.entries.find(x=>x.id===ed)?.at??Date.now()};if(await put('entries',ed??nid(),o,'บันทึกแล้ว'))$('dE').close();else $('mE').textContent=$('tm').textContent};
 $('fP').onsubmit=async v=>{v.preventDefault();const b=r2(+$('pB').value),t=tot(new Set([ed])),u=r2(t[1]+t[2]),c=$('pC').value.trim();if(!$('pN').value.trim())return;if(S.projects.some(p=>p.code===c&&p.id!==ed)){$('mP').textContent=`มีโครงการที่ ${c} อยู่แล้ว`;return}if(ed&&b<u){$('mP').textContent=`ตั้งงบต่ำกว่าที่ใช้ไปแล้ว ${f(u)} บาทไม่ได้`;return}
-if(await put('projects',ed??nid(),{code:c,name:$('pN').value.trim(),b,o:$('pO').value.trim(),k:$('pK').value.trim()},'บันทึกแล้ว'))$('dP').close();else $('mP').textContent=$('tm').textContent};
+if(await put('projects',ed??nid(),{code:c,name:$('pN').value.trim(),b,o:$('pO').value.trim(),k:($('pK').value==='+'?$('pKn').value:$('pK').value).trim()},'บันทึกแล้ว'))$('dP').close();else $('mP').textContent=$('tm').textContent};
 $('delP').onclick=async()=>{if(S.entries.some(x=>x.p===ed)){$('mP').textContent='โครงการนี้ยังมีรายการเบิกจ่าย ต้องลบหรือย้ายรายการก่อน';return}if(await put('projects',ed,null,'ลบโครงการแล้ว'))$('dP').close()};
 $('addTop').onclick=$('addE').onclick=()=>openE();$('addP').onclick=()=>openP();
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());

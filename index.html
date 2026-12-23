@@ -81,7 +81,7 @@ body:not(.in1) nav,body:not(.in1) main,body:not(.in1) #sum,body:not(.in1) header
 <dialog id="dE" aria-labelledby="tE"><h2 id="tE"></h2><form id="fE">
 <label class="full">โครงการ<select id="eP" required></select></label>
 <label class="full">รายการ<input id="eT" required maxlength="200"></label>
-<label>จำนวนเงิน (บาท)<input id="eA" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+<label>จำนวนเงิน (บาท)<input id="eA" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เว้นว่างได้ = 0"></label>
 <label>วันที่<input id="eD" type="date" required></label>
 <label>หมวดรายจ่าย<select id="eC"></select></label>
 <label class="app">สถานะ<select id="eS"></select></label>
@@ -157,7 +157,7 @@ const pOpts=()=>[...S.projects].sort(byCode).map(p=>`<option value="${esc(p.id)}
 const names=()=>S.settings.find(x=>x.id==='payees')?.names||[];
 function fillW(v){const L=names();$('eW').innerHTML='<option value="">เลือกผู้เบิก</option>'+(v&&!L.includes(v)?[v,...L]:L).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');$('eW').value=v}
 const room=(pid,not)=>{const p=P(pid),t=tot(new Set([pid]),not);return p?r2(p.b-t[1]-t[2]):0};
-function check(){const a=+$('eA').value||0,s=+$('eS').value,l=room($('eP').value,ed),over=a>l,no=over&&(s===1||s===2),m=$('mE');m.className='full msg'+(over?' bad':'');m.textContent=over?`เกินงบคงเหลือ ${f(a-l)} บาท${no?' จึงบันทึกเป็นอนุมัติหรือจ่ายแล้วไม่ได้':''}`:`โครงการนี้ใช้ได้อีก ${f(l)} บาท${a?(s===3?'':` ${s?'หลังรายการนี้':'ถ้าอนุมัติจะ'}เหลือ ${f(l-a)} บาท`):''}`;return!no}
+function check(){const a=+$('eA').value||0,s=+$('eS').value,l=room($('eP').value,ed),over=a>l,no=over&&(s===1||s===2),m=$('mE');m.className='full msg'+(over?' bad':'');m.textContent=over?`เกินงบคงเหลือ ${f(a-l)} บาท${no?' จึงบันทึกเป็นอนุมัติหรือจ่ายแล้วไม่ได้':''}`:`โครงการนี้ใช้ได้อีก ${f(l)} บาท${!a?' (รายการนี้ 0 บาท ไม่หักงบ)':''}${a?(s===3?'':` ${s?'หลังรายการนี้':'ถ้าอนุมัติจะ'}เหลือ ${f(l-a)} บาท`):''}`;return!no}
 function openE(x,pid){if(!S.projects.length){say('เพิ่มโครงการก่อน แล้วจึงบันทึกรายจ่าย');return}ed=x?.id??null;$('tE').textContent=x?'แก้ไขรายจ่าย':'บันทึกรายจ่าย';$('eP').innerHTML=pOpts();$('eP').value=x?.p??pid??($('fp').value||$('eP').value);$('eT').value=x?.t??'';$('eA').value=x?.a??'';$('eD').value=x?.d??now();$('eC').innerHTML=CO.map(i=>`<option value="${i}">${CAT[i]}</option>`).join('');$('eC').value=x?.c??2;$('eS').innerHTML=opt(ST,x?.s??0);fillW(x?.w??'');$('eR').value=x?.r??'';$('eF').value=x?.dk??'';check();$('dE').showModal()}
 function openP(p){ed=p?.id??null;$('tP').textContent=p?'แก้ไขโครงการ':'เพิ่มโครงการ';$('pC').value=p?.code??'';$('pN').value=p?.name??'';$('pB').value=p?.b??'';$('pO').value=p?.o??'';$('pK').value=p?.k??'';for(const[i,k]of[['lk','k'],['lo','o']])$(i).innerHTML=[...new Set(S.projects.map(p=>p[k]))].filter(Boolean).map(v=>`<option value="${esc(v)}">`).join('');$('mP').textContent='';$('delP').hidden=!p;$('dP').showModal()}
 $('fE').oninput=check;
